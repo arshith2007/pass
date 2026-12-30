@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <title>ZIP Password Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZIP<span class="accent">FINDER</span><small>LOCAL ARCHIVE WORKSPACE</small></span></a>
+    <div class="top-status"><i></i> LOCAL MODE <span class="status-divider"></span><span id="clock">--:--:--</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ARCHIVE SECURITY TOOLKIT</div>
+      <h1>Find your <span>ZIP password.</span></h1>
+      <p>Search your own password records and verify known passwords against ZIP archives — directly in this browser.</p>
+      <div class="hero-tags"><span>● ON-DEVICE PROCESSING</span><span>NO FILE UPLOADS</span><span>AUTHORIZED USE ONLY</span></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><div class="stat-icon">▤</div><div><small>ZIP FILES</small><strong id="stat-zips">0</strong><span>Added this session</span></div></article>
+      <article class="stat-card"><div class="stat-icon">⌕</div><div><small>RECORDS LOADED</small><strong id="stat-records">0</strong><span>Password entries</span></div></article>
+      <article class="stat-card"><div class="stat-icon">✓</div><div><small>VERIFIED</small><strong id="stat-verified">0</strong><span>Successful matches</span></div></article>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-heading"><div><span class="step">01</span><div><h2>Select ZIP archives</h2><p>Choose one or more local .zip files</p></div></div><span class="pill">LOCAL FILES</span></div>
+        <label class="dropzone" id="zip-drop" for="zip-input">
+          <input id="zip-input" type="file" accept=".zip,application/zip" multiple>
+          <span class="upload-icon">⇧</span><strong>Drop ZIP files here</strong><span>or <b>browse files</b> on your device</span><small>Files stay in this browser session</small>
+        </label>
+        <div class="file-list" id="zip-list"><div class="empty">No ZIP archives selected yet.</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading"><div><span class="step">02</span><div><h2>Load password records</h2><p>Import passwords you already own or are authorized to use</p></div></div><span class="pill">TXT · CSV · JSON</span></div>
+        <label class="record-upload" for="records-input"><span class="record-icon">＋</span><span><strong>Import password list</strong><small>TXT (one per line), CSV, or JSON</small></span><span class="browse">BROWSE</span><input id="records-input" type="file" accept=".txt,.csv,.json,text/plain,text/csv,application/json"></label>
+        <div class="record-search"><span>⌕</span><input id="record-search" type="search" placeholder="Search imported records..."><kbd>SEARCH</kbd></div>
+        <div class="record-list" id="record-list"><div class="empty">No password records loaded.</div></div>
+        <div class="record-actions"><button class="text-button" id="add-sample">Load sample records</button><button class="text-button danger" id="clear-records">Clear records</button></div>
+      </div>
+    </section>
+
+    <section class="panel verify-panel">
+      <div class="panel-heading"><div><span class="step">03</span><div><h2>Verify known passwords</h2><p>Check imported records or a password you enter yourself</p></div></div><span class="pill pill-purple">CONTROLLED CHECK</span></div>
+      <div class="verify-grid">
+        <div class="field-block"><label for="target-zip">TARGET ARCHIVE</label><select id="target-zip"><option value="">Select a ZIP file</option></select></div>
+        <div class="field-block"><label for="manual-password">MANUAL PASSWORD (OPTIONAL)</label><input id="manual-password" type="password" placeholder="Enter a password you know"><button class="peek" id="toggle-password" type="button">SHOW</button></div>
+      </div>
+      <div class="verify-options"><label class="check"><input type="checkbox" id="use-records" checked> Also check imported password records</label><span>Only supplied passwords are tested. No brute-force or wordlist generation.</span></div>
+      <button class="primary-button" id="verify-btn"><span>⌕</span> VERIFY SELECTED PASSWORDS</button>
+      <div class="progress-wrap hidden" id="progress-wrap"><div class="progress-meta"><span id="progress-label">Checking...</span><span id="progress-count">0 / 0</span></div><div class="progress-track"><div id="progress-bar"></div></div></div>
+      <div class="result-box" id="result-box"><span class="result-symbol">◎</span><div><strong>Ready to verify</strong><p>Select an archive and provide a known password or load your password records.</p></div></div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><span class="step">04</span><div><h2>Scan history</h2><p>Results are kept locally for this browser session</p></div></div><button class="text-button danger" id="clear-history">Clear history</button></div>
+      <div class="history-table-wrap"><table><thead><tr><th>ARCHIVE</th><th>DATE / TIME</th><th>RESULT</th><th>CHECKED</th></tr></thead><tbody id="history-body"><tr><td colspan="4" class="empty">No verification activity yet.</td></tr></tbody></table></div>
+    </section>
+    <footer><span>ZIPFINDER <b>LOCAL</b></span><span>Your archives and imported records are processed in your browser. Nothing is uploaded.</span></footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
